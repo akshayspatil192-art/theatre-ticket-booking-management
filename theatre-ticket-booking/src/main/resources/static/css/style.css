@@ -1,0 +1,8 @@
+body { background: #f5f7fb; }
+.navbar-brand { letter-spacing: .2px; }
+.stat-card { background: #fff; border: 1px solid #e5e9f0; border-radius: 12px; padding: 18px; box-shadow: 0 2px 8px rgba(20,30,50,.04); }
+.stat-number { font-size: 1.8rem; font-weight: 700; margin-top: 4px; }
+.card { border: 1px solid #e5e9f0; border-radius: 12px; overflow: hidden; }
+.card-header { background: #fff; padding: 14px 18px; }
+.table { min-width: 1000px; }
+.btn-sm { white-space: nowrap; }
