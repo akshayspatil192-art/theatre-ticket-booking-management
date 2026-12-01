@@ -664,3 +664,40 @@ section > div > p {
     }
 
 }
+
+/* ===== CENTERED THEATRE BOOKING HEADER ===== */
+
+.navbar {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80px;
+}
+
+.navbar .container,
+.navbar .container-fluid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.navbar-brand {
+    margin: 0 auto !important;
+    font-size: 28px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.6px;
+    text-align: center;
+}
+
+/* Mobile responsive header */
+@media (max-width: 768px) {
+    .navbar {
+        min-height: 70px;
+    }
+
+    .navbar-brand {
+        font-size: 22px !important;
+    }
+}
+
