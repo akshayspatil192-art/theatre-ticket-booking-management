@@ -1,8 +1,666 @@
-body { background: #f5f7fb; }
-.navbar-brand { letter-spacing: .2px; }
-.stat-card { background: #fff; border: 1px solid #e5e9f0; border-radius: 12px; padding: 18px; box-shadow: 0 2px 8px rgba(20,30,50,.04); }
-.stat-number { font-size: 1.8rem; font-weight: 700; margin-top: 4px; }
-.card { border: 1px solid #e5e9f0; border-radius: 12px; overflow: hidden; }
-.card-header { background: #fff; padding: 14px 18px; }
-.table { min-width: 1000px; }
-.btn-sm { white-space: nowrap; }
+
+/* =====================================================
+   THEATRE TICKET BOOKING MANAGEMENT SYSTEM
+   Custom CSS + Bootstrap 5
+   ===================================================== */
+
+/* =====================================================
+   GLOBAL STYLES
+   ===================================================== */
+
+:root {
+    --primary-color: #2563eb;
+    --primary-dark: #1d4ed8;
+    --success-color: #16a34a;
+    --danger-color: #dc3545;
+    --background-color: #f4f6fb;
+    --card-background: #ffffff;
+    --text-color: #212529;
+    --muted-color: #6c757d;
+    --border-color: #dee2e6;
+    --card-radius: 14px;
+    --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.055);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: var(--background-color);
+    color: var(--text-color);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =====================================================
+   NAVIGATION BAR
+   ===================================================== */
+
+.navbar {
+    background: #212529 !important;
+    min-height: 65px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.navbar-brand {
+    font-size: 21px;
+    letter-spacing: 0.3px;
+    color: #ffffff !important;
+}
+
+.navbar-brand:hover {
+    color: #dbeafe !important;
+}
+
+/* =====================================================
+   MAIN DASHBOARD CONTAINER
+   ===================================================== */
+
+.dashboard-container {
+    width: 100%;
+    max-width: 1350px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+main.dashboard-container {
+    padding-top: 30px;
+    padding-bottom: 40px;
+}
+
+/* =====================================================
+   DASHBOARD HEADER
+   ===================================================== */
+
+h2 {
+    font-size: 27px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+section > div > p {
+    color: var(--muted-color);
+}
+
+/* =====================================================
+   STATISTICS CARDS
+   ===================================================== */
+
+.stat-card {
+    height: 100%;
+    background: var(--card-background);
+    border: none;
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.09);
+}
+
+.stat-card .card-body {
+    padding: 25px;
+}
+
+.stat-card p:first-child {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted-color);
+}
+
+.stat-value {
+    margin-bottom: 0;
+    font-size: 29px;
+    font-weight: 700;
+    color: #1e293b;
+    word-break: break-word;
+}
+
+/* =====================================================
+   SECTION CARDS
+   ===================================================== */
+
+.section-card {
+    border: none;
+    border-radius: var(--card-radius);
+    background: var(--card-background);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+}
+
+.section-card .card-header {
+    padding: 18px 22px;
+    background: #ffffff;
+    border-bottom: 1px solid #edf0f4;
+    color: #1e293b;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.section-card .card-body {
+    padding: 24px;
+}
+
+/* =====================================================
+   FORM ELEMENTS
+   ===================================================== */
+
+.form-label {
+    margin-bottom: 8px;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-control,
+.form-select {
+    min-height: 44px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #1f2937;
+    font-size: 14px;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    outline: none;
+}
+
+.form-control::placeholder {
+    color: #9ca3af;
+}
+
+.form-control:disabled,
+.form-select:disabled {
+    background-color: #f3f4f6;
+    cursor: not-allowed;
+}
+
+.form-control[readonly] {
+    background-color: #f8fafc;
+    font-weight: 600;
+    color: #374151;
+}
+
+/* =====================================================
+   BUTTONS
+   ===================================================== */
+
+.btn {
+    min-height: 40px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.25);
+    outline-offset: 2px;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+.btn-success {
+    background: var(--success-color);
+    border-color: var(--success-color);
+}
+
+.btn-success:hover {
+    background: #15803d;
+    border-color: #15803d;
+}
+
+.btn-danger {
+    background: var(--danger-color);
+    border-color: var(--danger-color);
+}
+
+.btn-danger:hover {
+    background: #bb2d3b;
+    border-color: #bb2d3b;
+}
+
+.btn-outline-secondary:hover {
+    background: #64748b;
+}
+
+/* =====================================================
+   ALERT MESSAGES
+   ===================================================== */
+
+#message {
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+#message.d-none {
+    display: none !important;
+}
+
+/* =====================================================
+   BOOKING REPORTS
+   ===================================================== */
+
+#reportType,
+#reportValue {
+    width: 100%;
+}
+
+#filterBtn,
+#resetBtn {
+    white-space: nowrap;
+}
+
+/* =====================================================
+   BOOKING TABLE
+   ===================================================== */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 8px;
+}
+
+.table {
+    margin-bottom: 0;
+    vertical-align: middle;
+    background: #ffffff;
+}
+
+.table thead th {
+    padding: 14px 12px;
+    background: #212529;
+    color: #ffffff;
+    border-color: #454d55;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: 13px 12px;
+    color: #374151;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+.table-bordered {
+    border-color: #e5e7eb;
+}
+
+/* =====================================================
+   BOOKING ACTION BUTTONS
+   ===================================================== */
+
+.table td .btn {
+    min-height: 32px;
+    padding: 5px 11px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.table td .btn-outline-primary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.table td .btn-outline-primary:hover {
+    color: #ffffff;
+    background: var(--primary-color);
+}
+
+.table td .btn-outline-danger {
+    color: var(--danger-color);
+    border-color: var(--danger-color);
+}
+
+.table td .btn-outline-danger:hover {
+    color: #ffffff;
+    background: var(--danger-color);
+}
+
+/* =====================================================
+   BOOKING RECORD BADGE
+   ===================================================== */
+
+.badge {
+    padding: 7px 11px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* =====================================================
+   CUSTOM BOOKING DELETION MODAL
+   ===================================================== */
+
+#cancelBookingModal {
+    z-index: 1060;
+}
+
+#cancelBookingModal .modal-dialog {
+    max-width: 460px;
+    margin: 1.75rem auto;
+}
+
+#cancelBookingModal .modal-content {
+    overflow: hidden;
+    border: none;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+/* Modal header */
+
+#cancelBookingModal .modal-header {
+    padding: 23px 25px 12px;
+    border-bottom: none;
+    background: #ffffff;
+}
+
+#cancelBookingModal .modal-title {
+    color: #1f2937;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+#cancelBookingModal .btn-close {
+    box-shadow: none;
+    opacity: 0.6;
+}
+
+#cancelBookingModal .btn-close:hover {
+    opacity: 1;
+}
+
+/* Modal body */
+
+#cancelBookingModal .modal-body {
+    padding: 22px 26px;
+    text-align: center;
+}
+
+#cancelBookingModal .modal-body h5 {
+    margin-top: 5px;
+    color: #1f2937;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+#cancelBookingModal .modal-body p {
+    margin-top: 10px;
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Delete warning icon */
+
+.delete-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fee2e2;
+    color: #dc2626;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+/* Booking information inside popup */
+
+#cancelBookingModal .booking-delete-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 17px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: #f8fafc;
+    text-align: left;
+}
+
+#cancelBookingModal .booking-delete-info span {
+    color: #6b7280;
+    font-size: 13px;
+}
+
+#cancelBookingModal .booking-delete-info strong {
+    color: #111827;
+    font-size: 15px;
+}
+
+/* Modal footer */
+
+#cancelBookingModal .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 15px 25px 24px;
+    border-top: none;
+    background: #ffffff;
+}
+
+#cancelBookingModal .modal-footer .btn {
+    min-height: 42px;
+    padding: 9px 17px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Keep booking */
+
+#cancelBookingModal .btn-outline-secondary {
+    color: #4b5563;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+}
+
+#cancelBookingModal .btn-outline-secondary:hover {
+    color: #111827;
+    background: #f3f4f6;
+    border-color: #9ca3af;
+}
+
+/* Confirm cancellation */
+
+#cancelBookingModal .btn-danger {
+    color: #ffffff;
+    background: #dc3545;
+    border: 1px solid #dc3545;
+}
+
+#cancelBookingModal .btn-danger:hover {
+    background: #bb2d3b;
+    border-color: #bb2d3b;
+}
+
+#cancelBookingModal .btn-danger:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* =====================================================
+   MODAL BACKDROP
+   ===================================================== */
+
+.modal-backdrop.show {
+    opacity: 0.55;
+}
+
+/* =====================================================
+   MODAL ANIMATION
+   ===================================================== */
+
+#cancelBookingModal .modal-dialog {
+    transform: translateY(15px) scale(0.98);
+    transition: transform 0.2s ease-out;
+}
+
+#cancelBookingModal.show .modal-dialog {
+    transform: translateY(0) scale(1);
+}
+
+/* =====================================================
+   LOADING SPINNER
+   ===================================================== */
+
+.spinner-border {
+    vertical-align: middle;
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN - TABLETS
+   ===================================================== */
+
+@media (max-width: 992px) {
+
+    .dashboard-container {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .stat-value {
+        font-size: 25px;
+    }
+
+    .section-card .card-body {
+        padding: 19px;
+    }
+
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN - MOBILE
+   ===================================================== */
+
+@media (max-width: 768px) {
+
+    main.dashboard-container {
+        padding-top: 20px;
+    }
+
+    .dashboard-container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    .navbar-brand {
+        font-size: 18px;
+    }
+
+    .stat-card .card-body {
+        padding: 18px;
+    }
+
+    .stat-value {
+        font-size: 24px;
+    }
+
+    .section-card .card-header {
+        padding: 15px;
+    }
+
+    .section-card .card-body {
+        padding: 15px;
+    }
+
+    .table thead th,
+    .table tbody td {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    #cancelBookingModal .modal-dialog {
+        margin: 15px;
+    }
+
+    #cancelBookingModal .modal-header {
+        padding: 18px 18px 10px;
+    }
+
+    #cancelBookingModal .modal-body {
+        padding: 18px;
+    }
+
+    #cancelBookingModal .modal-footer {
+        padding: 12px 18px 18px;
+    }
+
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN - SMALL MOBILE
+   ===================================================== */
+
+@media (max-width: 480px) {
+
+    .navbar-brand {
+        font-size: 16px;
+    }
+
+    .stat-value {
+        font-size: 22px;
+    }
+
+    .btn {
+        font-size: 12px;
+    }
+
+    #cancelBookingModal .modal-title {
+        font-size: 16px;
+    }
+
+    #cancelBookingModal .modal-body h5 {
+        font-size: 19px;
+    }
+
+    #cancelBookingModal .modal-footer {
+        flex-direction: column-reverse;
+    }
+
+    #cancelBookingModal .modal-footer .btn {
+        width: 100%;
+    }
+
+}
