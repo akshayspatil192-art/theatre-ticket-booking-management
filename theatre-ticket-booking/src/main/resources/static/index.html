@@ -1,69 +1,672 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Theatre Ticket Booking Management</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <title>Theatre Ticket Booking Management System</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="/css/style.css">
 </head>
+
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container"><a class="navbar-brand fw-bold" href="#">🎬 Theatre Booking Manager</a></div>
-</nav>
-<main class="container py-4">
-    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
-        <div><h1 class="h3 mb-1">Booking Dashboard</h1><p class="text-muted mb-0">Create, view, update and cancel theatre bookings.</p></div>
-        <button class="btn btn-primary mt-2" id="newBookingBtn">+ Add Booking</button>
-    </div>
 
-    <div id="message" class="alert d-none" role="alert"></div>
+    <!-- ================================================= -->
+    <!-- NAVIGATION BAR -->
+    <!-- ================================================= -->
 
-    <div class="row g-3 mb-4">
-        <div class="col-md-4"><div class="stat-card"><div class="text-muted">Total bookings</div><div class="stat-number" id="bookingCount">0</div></div></div>
-        <div class="col-md-4"><div class="stat-card"><div class="text-muted">Total seats booked</div><div class="stat-number" id="seatCount">0</div></div></div>
-        <div class="col-md-4"><div class="stat-card"><div class="text-muted">Total revenue</div><div class="stat-number" id="revenue">₹0.00</div></div></div>
-    </div>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid dashboard-container">
 
-    <section class="card shadow-sm mb-4" id="formSection">
-        <div class="card-header fw-semibold" id="formTitle">Add New Booking</div>
-        <div class="card-body">
-            <form id="bookingForm" class="row g-3">
-                <input type="hidden" id="bookingId">
-                <div class="col-md-6"><label class="form-label" for="customerName">Customer name</label><input class="form-control" id="customerName" maxlength="100" required></div>
-                <div class="col-md-6"><label class="form-label" for="movieName">Movie name</label><input class="form-control" id="movieName" maxlength="100" required></div>
-                <div class="col-md-4"><label class="form-label" for="showDate">Show date</label><input type="date" class="form-control" id="showDate" required></div>
-                <div class="col-md-4"><label class="form-label" for="showTime">Show time (HH:mm)</label><input type="time" class="form-control" id="showTime" required></div>
-                <div class="col-md-4"><label class="form-label" for="seatsBooked">Seats booked</label><input type="number" min="1" step="1" class="form-control" id="seatsBooked" required></div>
-                <div class="col-md-4"><label class="form-label" for="unitPrice">Price per seat (₹)</label><input type="number" min="0.01" step="0.01" class="form-control" id="unitPrice" required></div>
-                <div class="col-md-4"><label class="form-label" for="totalAmountPreview">Total amount (₹)</label><input class="form-control" id="totalAmountPreview" readonly></div>
-                <div class="col-12 d-flex gap-2"><button class="btn btn-success" type="submit" id="saveBtn">Save Booking</button><button class="btn btn-outline-secondary" type="button" id="clearBtn">Clear</button></div>
-            </form>
+            <a class="navbar-brand fw-bold" href="/">
+                🎬 Theatre Booking Manager
+            </a>
+
         </div>
-    </section>
+    </nav>
 
-    <section class="card shadow-sm mb-4">
-        <div class="card-header fw-semibold">Booking Reports</div>
-        <div class="card-body">
-            <div class="row g-2 align-items-end">
-                <div class="col-md-3"><label class="form-label" for="reportType">Filter by</label><select class="form-select" id="reportType"><option value="all">All bookings</option><option value="date">Show date</option><option value="movie">Movie name</option><option value="customer">Customer name</option></select></div>
-                <div class="col-md-5"><label class="form-label" for="reportValue">Filter value</label><input class="form-control" id="reportValue" placeholder="Select a report type first" disabled></div>
-                <div class="col-md-4 d-flex gap-2"><button class="btn btn-primary" id="filterBtn" type="button">Run Report</button><button class="btn btn-outline-secondary" id="resetBtn" type="button">Reset</button></div>
+
+    <main class="container-fluid dashboard-container py-4">
+
+        <!-- ================================================= -->
+        <!-- DASHBOARD HEADER -->
+        <!-- ================================================= -->
+
+        <section class="mb-4">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                <div>
+                    <h2 class="mb-1">Booking Dashboard</h2>
+
+                    <p class="text-secondary mb-0">
+                        Create, view, update and cancel theatre bookings.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    id="newBookingBtn">
+
+                    + Add Booking
+
+                </button>
+
             </div>
-        </div>
-    </section>
 
-    <section class="card shadow-sm">
-        <div class="card-header fw-semibold">Theatre Bookings</div>
-        <div class="table-responsive">
-            <table class="table table-striped table-hover align-middle mb-0">
-                <thead class="table-light"><tr><th>ID</th><th>Customer</th><th>Movie</th><th>Date</th><th>Time</th><th>Seats</th><th>Unit price</th><th>Total</th><th>Actions</th></tr></thead>
-                <tbody id="bookingTable"><tr><td colspan="9" class="text-center text-muted py-4">Loading bookings...</td></tr></tbody>
-            </table>
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- DASHBOARD STATISTICS -->
+        <!-- ================================================= -->
+
+        <section class="mb-4">
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+
+                    <div class="card stat-card">
+
+                        <div class="card-body p-4">
+
+                            <p class="text-secondary mb-2">
+                                Total bookings
+                            </p>
+
+                            <p class="stat-value" id="bookingCount">
+                                0
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <div class="card stat-card">
+
+                        <div class="card-body p-4">
+
+                            <p class="text-secondary mb-2">
+                                Total seats booked
+                            </p>
+
+                            <p class="stat-value" id="seatCount">
+                                0
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <div class="card stat-card">
+
+                        <div class="card-body p-4">
+
+                            <p class="text-secondary mb-2">
+                                Total revenue
+                            </p>
+
+                            <p class="stat-value" id="revenue">
+                                ₹0.00
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- SUCCESS AND ERROR MESSAGE -->
+        <!-- ================================================= -->
+
+        <div
+            id="message"
+            class="alert d-none"
+            role="alert"
+            aria-live="polite">
         </div>
-    </section>
-</main>
-<footer class="text-center text-muted py-4 small">Theatre Ticket Booking Management System · Spring Boot REST API + MySQL</footer>
-<script src="/js/app.js"></script>
+
+
+        <!-- ================================================= -->
+        <!-- ADD / UPDATE BOOKING FORM -->
+        <!-- ================================================= -->
+
+        <section class="card section-card mb-4" id="formSection">
+
+            <div class="card-header" id="formTitle">
+                Add New Booking
+            </div>
+
+            <div class="card-body">
+
+                <form id="bookingForm">
+
+                    <input
+                        type="hidden"
+                        id="bookingId"
+                        name="bookingId">
+
+
+                    <div class="row g-3">
+
+                        <!-- Customer Name -->
+
+                        <div class="col-md-6">
+
+                            <label
+                                for="customerName"
+                                class="form-label">
+
+                                Customer name
+
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="customerName"
+                                name="customerName"
+                                maxlength="100"
+                                placeholder="Enter customer name"
+                                required>
+
+                        </div>
+
+
+                        <!-- Movie Name -->
+
+                        <div class="col-md-6">
+
+                            <label
+                                for="movieName"
+                                class="form-label">
+
+                                Movie name
+
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="movieName"
+                                name="movieName"
+                                maxlength="100"
+                                placeholder="Enter movie name"
+                                required>
+
+                        </div>
+
+
+                        <!-- Show Date -->
+
+                        <div class="col-md-4">
+
+                            <label
+                                for="showDate"
+                                class="form-label">
+
+                                Show date
+
+                            </label>
+
+                            <input
+                                type="date"
+                                class="form-control"
+                                id="showDate"
+                                name="showDate"
+                                required>
+
+                        </div>
+
+
+                        <!-- Show Time -->
+
+                        <div class="col-md-4">
+
+                            <label
+                                for="showTime"
+                                class="form-label">
+
+                                Show time (HH:mm)
+
+                            </label>
+
+                            <input
+                                type="time"
+                                class="form-control"
+                                id="showTime"
+                                name="showTime"
+                                required>
+
+                        </div>
+
+
+                        <!-- Seats Booked -->
+
+                        <div class="col-md-4">
+
+                            <label
+                                for="seatsBooked"
+                                class="form-label">
+
+                                Seats booked
+
+                            </label>
+
+                            <input
+                                type="number"
+                                class="form-control"
+                                id="seatsBooked"
+                                name="seatsBooked"
+                                min="1"
+                                step="1"
+                                placeholder="Enter number of seats"
+                                required>
+
+                        </div>
+
+
+                        <!-- Unit Price -->
+
+                        <div class="col-md-4">
+
+                            <label
+                                for="unitPrice"
+                                class="form-label">
+
+                                Price per seat (₹)
+
+                            </label>
+
+                            <input
+                                type="number"
+                                class="form-control"
+                                id="unitPrice"
+                                name="unitPrice"
+                                min="0.01"
+                                step="0.01"
+                                placeholder="Enter ticket price"
+                                required>
+
+                        </div>
+
+
+                        <!-- Total Amount -->
+
+                        <div class="col-md-4">
+
+                            <label
+                                for="totalAmountPreview"
+                                class="form-label">
+
+                                Total amount (₹)
+
+                            </label>
+
+                            <input
+                                type="number"
+                                class="form-control"
+                                id="totalAmountPreview"
+                                readonly
+                                placeholder="Automatically calculated">
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Form Buttons -->
+
+                    <div class="mt-4 d-flex gap-2">
+
+                        <button
+                            type="submit"
+                            class="btn btn-success"
+                            id="saveBtn">
+
+                            Save Booking
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn btn-outline-secondary"
+                            id="clearBtn">
+
+                            Clear
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- BOOKING REPORTS -->
+        <!-- ================================================= -->
+
+        <section class="card section-card mb-4">
+
+            <div class="card-header">
+                Booking Reports
+            </div>
+
+            <div class="card-body">
+
+                <div class="row g-3 align-items-end">
+
+                    <!-- Report Type -->
+
+                    <div class="col-md-3">
+
+                        <label
+                            for="reportType"
+                            class="form-label">
+
+                            Filter by
+
+                        </label>
+
+                        <select
+                            class="form-select"
+                            id="reportType">
+
+                            <option value="all">
+                                All bookings
+                            </option>
+
+                            <option value="date">
+                                Show date
+                            </option>
+
+                            <option value="movie">
+                                Movie name
+                            </option>
+
+                            <option value="customer">
+                                Customer name
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Report Value -->
+
+                    <div class="col-md-5">
+
+                        <label
+                            for="reportValue"
+                            class="form-label">
+
+                            Filter value
+
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="reportValue"
+                            placeholder="All bookings"
+                            disabled>
+
+                    </div>
+
+
+                    <!-- Report Buttons -->
+
+                    <div class="col-md-4 d-flex gap-2">
+
+                        <button
+                            type="button"
+                            class="btn btn-primary"
+                            id="filterBtn">
+
+                            Run Report
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn btn-outline-secondary"
+                            id="resetBtn">
+
+                            Reset
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- BOOKING TABLE -->
+        <!-- ================================================= -->
+
+        <section class="card section-card mb-4">
+
+            <div class="card-header d-flex justify-content-between align-items-center">
+
+                <span>All Theatre Bookings</span>
+
+                <span class="badge text-bg-primary">
+                    Booking Records
+                </span>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover table-bordered align-middle">
+
+                        <thead class="table-dark">
+
+                            <tr>
+
+                                <th>Booking ID</th>
+                                <th>Customer Name</th>
+                                <th>Movie Name</th>
+                                <th>Show Date</th>
+                                <th>Show Time</th>
+                                <th>Seats</th>
+                                <th>Price / Seat</th>
+                                <th>Total Amount</th>
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="bookingTable">
+
+                            <tr>
+
+                                <td
+                                    colspan="9"
+                                    class="text-center text-muted py-4">
+
+                                    Loading bookings...
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ===================================================== -->
+    <!-- CUSTOM BOOKING CANCELLATION CONFIRMATION MODAL -->
+    <!-- ===================================================== -->
+
+    <div
+        class="modal fade"
+        id="cancelBookingModal"
+        tabindex="-1"
+        aria-labelledby="cancelBookingModalTitle"
+        aria-hidden="true"
+        data-bs-backdrop="static"
+        data-bs-keyboard="false">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <!-- Modal Header -->
+
+                <div class="modal-header border-0">
+
+                    <h5
+                        class="modal-title fw-bold"
+                        id="cancelBookingModalTitle">
+
+                        Confirm Booking Cancellation
+
+                    </h5>
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
+                    </button>
+
+                </div>
+
+
+                <!-- Modal Body -->
+
+                <div class="modal-body text-center">
+
+                    <div class="delete-icon mb-3">
+                        !
+                    </div>
+
+                    <h5 class="mb-2">
+                        Cancel Booking?
+                    </h5>
+
+                    <p class="text-secondary mb-4">
+
+                        Are you sure you want to cancel this booking?
+
+                        This action cannot be undone.
+
+                    </p>
+
+
+                    <!-- Selected Booking Information -->
+
+                    <div class="booking-delete-info d-flex justify-content-between align-items-center">
+
+                        <span class="text-secondary">
+                            Booking ID
+                        </span>
+
+                        <strong id="cancelBookingIdLabel">
+                            #0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Modal Footer -->
+
+                <div class="modal-footer border-0">
+
+                    <button
+                        type="button"
+                        class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal">
+
+                        Keep Booking
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="btn btn-danger"
+                        id="confirmCancelBooking">
+
+                        Yes, Cancel Booking
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- JAVASCRIPT FILES -->
+    <!-- Bootstrap MUST load before app.js -->
+    <!-- ===================================================== -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <!-- Theatre Booking Application JavaScript -->
+
+    <script src="/js/app.js?v=7"></script>
+
 </body>
+
 </html>
+
