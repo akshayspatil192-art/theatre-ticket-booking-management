@@ -1,3 +1,6 @@
+
+deployment link : theatre-ticket-booking-management-production.up.railway.app
+
 <img width="1902" height="852" alt="image1" src="https://github.com/user-attachments/assets/b61f13b4-95e4-4868-aa53-12b70a24578f" />
 
 <img width="1882" height="488" alt="image2" src="https://github.com/user-attachments/assets/5e443994-1b94-4c15-af74-b31c9b0ef12a" />
