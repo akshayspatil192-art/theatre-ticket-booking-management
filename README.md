@@ -129,8 +129,5 @@ http://localhost:8080
 
 ## Live Demo
 
-Deployed Website: Not deployed yet.
-
-GitHub Repository:
-
-https://github.com/akshayspatil192-art/theatre-ticket-booking-management
+Deployed Website:
+https://theatre-ticket-booking-management-production.up.railway.app/
