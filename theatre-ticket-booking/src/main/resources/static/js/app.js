@@ -53,23 +53,127 @@ const cancelBookingIdLabel =
     document.getElementById("cancelBookingIdLabel");
 
 // =====================================================
+// CHECK REQUIRED HTML ELEMENTS
+// =====================================================
+
+const requiredElements = [
+    bookingForm,
+    bookingTable,
+    customerNameInput,
+    movieNameInput,
+    showDateInput,
+    showTimeInput,
+    seatsBookedInput,
+    unitPriceInput,
+    totalAmountInput,
+    bookingCount,
+    seatCount,
+    revenue,
+    formTitle,
+    saveBtn,
+    reportType,
+    reportValue,
+    deleteModalElement,
+    confirmCancelButton,
+    cancelBookingIdLabel
+];
+
+if (requiredElements.some(element => !element)) {
+    throw new Error(
+        "Some required HTML elements are missing. Check index.html."
+    );
+}
+
+// =====================================================
 // INITIALIZE BOOTSTRAP MODAL
 // =====================================================
 
 if (!window.bootstrap || !bootstrap.Modal) {
     throw new Error(
-        "Bootstrap JavaScript was not loaded. Check index.html script order."
-    );
-}
-
-if (!deleteModalElement || !confirmCancelButton || !cancelBookingIdLabel) {
-    throw new Error(
-        "Booking cancellation modal elements are missing from index.html."
+        "Bootstrap JavaScript was not loaded. Check script order in index.html."
     );
 }
 
 const deleteModal =
     bootstrap.Modal.getOrCreateInstance(deleteModalElement);
+
+// =====================================================
+// CUSTOMER NAME VALIDATION
+// ONLY ENGLISH LETTERS AND SPACES
+// =====================================================
+
+// Allows uppercase letters, lowercase letters and spaces.
+const allowedNameCharacters = /^[A-Za-z ]*$/;
+
+// Valid completed name: letters separated by single spaces.
+const validCustomerName = /^[A-Za-z]+(?: [A-Za-z]+)*$/;
+
+
+// Prevent invalid characters before insertion.
+customerNameInput.addEventListener("beforeinput", function (event) {
+
+    // Allow deletion operations.
+    if (event.inputType &&
+        event.inputType.startsWith("delete")) {
+        return;
+    }
+
+    // Some mobile keyboards and input methods provide null data.
+    if (event.data === null) {
+        return;
+    }
+
+    // Block numbers and special characters immediately.
+    if (!allowedNameCharacters.test(event.data)) {
+        event.preventDefault();
+    }
+
+});
+
+
+// Prevent invalid pasted text.
+customerNameInput.addEventListener("paste", function (event) {
+
+    const pastedText =
+        event.clipboardData.getData("text");
+
+    if (!allowedNameCharacters.test(pastedText)) {
+        event.preventDefault();
+    }
+
+});
+
+
+// Extra protection for autofill and unsupported input methods.
+customerNameInput.addEventListener("input", function () {
+
+    const originalValue = customerNameInput.value;
+
+    const cursorPosition =
+        customerNameInput.selectionStart ?? originalValue.length;
+
+    // Keep only English letters and spaces.
+    const cleanedValue =
+        originalValue.replace(/[^A-Za-z ]/g, "");
+
+    if (originalValue !== cleanedValue) {
+
+        const newCursorPosition =
+            originalValue.substring(0, cursorPosition)
+                .replace(/[^A-Za-z ]/g, "").length;
+
+        customerNameInput.value = cleanedValue;
+
+        customerNameInput.setSelectionRange(
+            newCursorPosition,
+            newCursorPosition
+        );
+    }
+
+    customerNameInput.setCustomValidity("");
+
+});
+
 
 // =====================================================
 // UTILITY FUNCTIONS
@@ -80,23 +184,26 @@ function showMessage(message, type = "success") {
     if (!messageBox) return;
 
     messageBox.textContent = message;
-
     messageBox.className = `alert alert-${type}`;
-
     messageBox.classList.remove("d-none");
 
     window.scrollTo({
         top: 0,
         behavior: "smooth"
     });
+
 }
+
 
 function hideMessage() {
 
-    messageBox.textContent = "";
+    if (!messageBox) return;
 
+    messageBox.textContent = "";
     messageBox.className = "alert d-none";
+
 }
+
 
 function escapeHTML(value) {
 
@@ -107,7 +214,9 @@ function escapeHTML(value) {
         '"': "&quot;",
         "'": "&#39;"
     })[character]);
+
 }
+
 
 function formatCurrency(amount) {
 
@@ -116,12 +225,16 @@ function formatCurrency(amount) {
         currency: "INR",
         minimumFractionDigits: 2
     });
+
 }
+
 
 function getBookingId(booking) {
 
     return booking.bookingId ?? booking.id;
+
 }
+
 
 function formatDate(date) {
 
@@ -139,7 +252,9 @@ function formatDate(date) {
     }
 
     return String(date).substring(0, 10);
+
 }
+
 
 function formatTime(time) {
 
@@ -152,7 +267,9 @@ function formatTime(time) {
     }
 
     return String(time).substring(0, 5);
+
 }
+
 
 function normalizeBookings(data) {
 
@@ -173,7 +290,57 @@ function normalizeBookings(data) {
     }
 
     return [];
+
 }
+
+
+// =====================================================
+// DROPDOWN HELPER FOR EDITING OLD BOOKINGS
+// =====================================================
+
+function setDropdownValue(selectElement, value) {
+
+    const selectedValue = String(value ?? "");
+
+    if (!selectedValue) {
+        selectElement.value = "";
+        return;
+    }
+
+    let option = Array.from(selectElement.options).find(
+        item => item.value === selectedValue
+    );
+
+    // Preserve old database values even if they are not
+    // currently included in the dropdown options.
+    if (!option) {
+
+        option = document.createElement("option");
+
+        option.value = selectedValue;
+
+        option.textContent =
+            selectedValue + " (Existing booking)";
+
+        option.dataset.temporaryBookingOption = "true";
+
+        selectElement.appendChild(option);
+    }
+
+    selectElement.value = selectedValue;
+
+}
+
+
+// Remove temporary options when starting a new booking.
+function removeTemporaryDropdownOptions(selectElement) {
+
+    selectElement.querySelectorAll(
+        'option[data-temporary-booking-option="true"]'
+    ).forEach(option => option.remove());
+
+}
+
 
 // =====================================================
 // COMMON API REQUEST HANDLER
@@ -182,22 +349,22 @@ function normalizeBookings(data) {
 async function apiRequest(url, options = {}) {
 
     const response = await fetch(url, {
+
         ...options,
 
         headers: {
+
             ...(options.body
                 ? { "Content-Type": "application/json" }
                 : {}),
 
             ...(options.headers || {})
         }
+
     });
 
+    // Successful DELETE may return HTTP 204.
     if (response.status === 204) {
-        if (!response.ok) {
-            throw new Error("Request failed.");
-        }
-
         return null;
     }
 
@@ -212,6 +379,7 @@ async function apiRequest(url, options = {}) {
         } catch {
             result = responseText;
         }
+
     }
 
     if (!response.ok) {
@@ -227,7 +395,9 @@ async function apiRequest(url, options = {}) {
     }
 
     return result;
+
 }
+
 
 // =====================================================
 // DASHBOARD STATISTICS
@@ -255,11 +425,11 @@ function updateStatistics(bookings) {
     }, 0);
 
     bookingCount.textContent = totalBookings;
-
     seatCount.textContent = totalSeats;
-
     revenue.textContent = formatCurrency(totalRevenue);
+
 }
+
 
 // =====================================================
 // DISPLAY ALL BOOKINGS
@@ -272,11 +442,18 @@ function renderBookings(bookings) {
     if (!bookings || bookings.length === 0) {
 
         bookingTable.innerHTML = `
+
             <tr>
-                <td colspan="9" class="text-center text-muted py-4">
+
+                <td colspan="9"
+                    class="text-center text-muted py-4">
+
                     No theatre bookings found.
+
                 </td>
+
             </tr>
+
         `;
 
         return;
@@ -292,6 +469,7 @@ function renderBookings(bookings) {
               Number(booking.unitPrice || 0);
 
         return `
+
             <tr>
 
                 <td>${escapeHTML(id)}</td>
@@ -311,6 +489,7 @@ function renderBookings(bookings) {
                 <td>${formatCurrency(total)}</td>
 
                 <td>
+
                     <div class="d-flex gap-2">
 
                         <button
@@ -334,13 +513,17 @@ function renderBookings(bookings) {
                         </button>
 
                     </div>
+
                 </td>
 
             </tr>
+
         `;
 
     }).join("");
+
 }
+
 
 // =====================================================
 // LOAD BOOKINGS FROM DATABASE
@@ -361,16 +544,26 @@ async function loadBookings() {
     } catch (error) {
 
         bookingTable.innerHTML = `
+
             <tr>
-                <td colspan="9" class="text-center text-danger py-4">
+
+                <td colspan="9"
+                    class="text-center text-danger py-4">
+
                     Unable to load bookings.
+
                 </td>
+
             </tr>
+
         `;
 
         showMessage(error.message, "danger");
+
     }
+
 }
+
 
 // =====================================================
 // CALCULATE TOTAL AMOUNT
@@ -383,10 +576,12 @@ function calculateTotal() {
     const price = Number(unitPriceInput.value);
 
     if (
-        Number.isFinite(seats) &&
-        Number.isFinite(price) &&
+
+        Number.isInteger(seats) &&
         seats > 0 &&
+        Number.isFinite(price) &&
         price > 0
+
     ) {
 
         totalAmountInput.value =
@@ -395,12 +590,25 @@ function calculateTotal() {
     } else {
 
         totalAmountInput.value = "";
+
     }
+
 }
 
-seatsBookedInput.addEventListener("input", calculateTotal);
 
-unitPriceInput.addEventListener("input", calculateTotal);
+// Recalculate when seats change.
+seatsBookedInput.addEventListener(
+    "input",
+    calculateTotal
+);
+
+
+// Recalculate when ticket price dropdown changes.
+unitPriceInput.addEventListener(
+    "change",
+    calculateTotal
+);
+
 
 // =====================================================
 // CLEAR BOOKING FORM
@@ -408,11 +616,17 @@ unitPriceInput.addEventListener("input", calculateTotal);
 
 function clearForm() {
 
+    // Remove options added temporarily for old bookings.
+    removeTemporaryDropdownOptions(movieNameInput);
+    removeTemporaryDropdownOptions(unitPriceInput);
+
     bookingForm.reset();
 
     bookingIdInput.value = "";
 
     totalAmountInput.value = "";
+
+    customerNameInput.setCustomValidity("");
 
     formTitle.textContent = "Add New Booking";
 
@@ -423,10 +637,14 @@ function clearForm() {
     saveBtn.classList.add("btn-success");
 
     hideMessage();
+
 }
 
+
 document.getElementById("clearBtn")
+
     .addEventListener("click", clearForm);
+
 
 // =====================================================
 // ADD / UPDATE BOOKING
@@ -438,8 +656,33 @@ bookingForm.addEventListener("submit", async function (event) {
 
     hideMessage();
 
+    // Normalize extra spaces before validation.
+    const normalizedCustomerName =
+        customerNameInput.value.trim().replace(/\s+/g, " ");
+
+    customerNameInput.value = normalizedCustomerName;
+
+    customerNameInput.setCustomValidity("");
+
+    // Validate customer name.
+    if (!validCustomerName.test(normalizedCustomerName)) {
+
+        customerNameInput.setCustomValidity(
+            "Customer name must contain only English letters and spaces between names."
+        );
+
+        customerNameInput.reportValidity();
+
+        customerNameInput.focus();
+
+        return;
+    }
+
+    // Validate all required form fields.
     if (!bookingForm.checkValidity()) {
+
         bookingForm.reportValidity();
+
         return;
     }
 
@@ -448,10 +691,12 @@ bookingForm.addEventListener("submit", async function (event) {
     const price = Number(unitPriceInput.value);
 
     if (
+
         !Number.isInteger(seats) ||
         seats < 1 ||
         !Number.isFinite(price) ||
         price <= 0
+
     ) {
 
         showMessage(
@@ -462,11 +707,22 @@ bookingForm.addEventListener("submit", async function (event) {
         return;
     }
 
+    if (!movieNameInput.value || !unitPriceInput.value) {
+
+        showMessage(
+            "Please select a movie and ticket price.",
+            "warning"
+        );
+
+        return;
+    }
+
+    // Booking data sent to Spring Boot.
     const bookingData = {
 
-        customerName: customerNameInput.value.trim(),
+        customerName: normalizedCustomerName,
 
-        movieName: movieNameInput.value.trim(),
+        movieName: movieNameInput.value,
 
         showDate: showDateInput.value,
 
@@ -477,6 +733,7 @@ bookingForm.addEventListener("submit", async function (event) {
         unitPrice: price,
 
         totalAmount: Number((seats * price).toFixed(2))
+
     };
 
     const id = bookingIdInput.value;
@@ -500,6 +757,7 @@ bookingForm.addEventListener("submit", async function (event) {
             method: isEditing ? "PUT" : "POST",
 
             body: JSON.stringify(bookingData)
+
         });
 
         clearForm();
@@ -509,10 +767,13 @@ bookingForm.addEventListener("submit", async function (event) {
         await loadBookings();
 
         showMessage(
+
             isEditing
                 ? "Booking updated successfully."
                 : "Booking added successfully.",
+
             "success"
+
         );
 
     } catch (error) {
@@ -526,9 +787,11 @@ bookingForm.addEventListener("submit", async function (event) {
         saveBtn.textContent = bookingIdInput.value
             ? "Update Booking"
             : "Save Booking";
+
     }
 
 });
+
 
 // =====================================================
 // EDIT BOOKING
@@ -541,7 +804,9 @@ async function editBooking(id) {
     try {
 
         let booking = allBookings.find(item =>
+
             String(getBookingId(item)) === String(id)
+
         );
 
         if (!booking) {
@@ -549,21 +814,37 @@ async function editBooking(id) {
             booking = await apiRequest(
                 `${API_BASE}/${encodeURIComponent(id)}`
             );
+
         }
 
+        // Fill existing booking information.
         bookingIdInput.value = getBookingId(booking);
 
-        customerNameInput.value = booking.customerName || "";
+        customerNameInput.value =
+            booking.customerName || "";
 
-        movieNameInput.value = booking.movieName || "";
+        customerNameInput.setCustomValidity("");
 
-        showDateInput.value = formatDate(booking.showDate);
+        // Set existing movie dropdown value.
+        setDropdownValue(
+            movieNameInput,
+            booking.movieName
+        );
 
-        showTimeInput.value = formatTime(booking.showTime);
+        showDateInput.value =
+            formatDate(booking.showDate);
 
-        seatsBookedInput.value = booking.seatsBooked ?? "";
+        showTimeInput.value =
+            formatTime(booking.showTime);
 
-        unitPriceInput.value = booking.unitPrice ?? "";
+        seatsBookedInput.value =
+            booking.seatsBooked ?? "";
+
+        // Set existing ticket price dropdown value.
+        setDropdownValue(
+            unitPriceInput,
+            booking.unitPrice
+        );
 
         calculateTotal();
 
@@ -576,15 +857,21 @@ async function editBooking(id) {
         saveBtn.classList.add("btn-primary");
 
         document.getElementById("formSection").scrollIntoView({
+
             behavior: "smooth",
+
             block: "start"
+
         });
 
     } catch (error) {
 
         showMessage(error.message, "danger");
+
     }
+
 }
+
 
 // =====================================================
 // OPEN CUSTOM BOOTSTRAP CANCELLATION POPUP
@@ -603,16 +890,14 @@ function openDeleteConfirmation(id) {
     hideMessage();
 
     deleteModal.show();
+
 }
+
 
 // =====================================================
 // BOOKING TABLE ACTIONS
-// CUSTOM EDIT AND CANCEL HANDLERS
+// EDIT AND CANCEL HANDLERS
 // =====================================================
-
-// Capture the Cancel click before any button-level
-// handler can execute. The booking buttons are generated
-// by renderBookings() and have no inline onclick.
 
 bookingTable.addEventListener("click", function (event) {
 
@@ -650,9 +935,11 @@ bookingTable.addEventListener("click", function (event) {
         event.stopImmediatePropagation();
 
         editBooking(id);
+
     }
 
 }, true);
+
 
 // =====================================================
 // CONFIRM CANCELLATION
@@ -672,20 +959,24 @@ confirmCancelButton.addEventListener("click", async function () {
     confirmCancelButton.disabled = true;
 
     confirmCancelButton.innerHTML = `
+
         <span class="spinner-border spinner-border-sm me-2"></span>
+
         Cancelling...
+
     `;
 
     try {
 
-        // The DELETE request is sent only after the
-        // user explicitly confirms in the Bootstrap modal.
-
+        // DELETE request is sent only after confirmation.
         await apiRequest(
+
             `${API_BASE}/${encodeURIComponent(id)}`,
+
             {
                 method: "DELETE"
             }
+
         );
 
         pendingBookingId = null;
@@ -699,8 +990,11 @@ confirmCancelButton.addEventListener("click", async function () {
         await loadBookings();
 
         showMessage(
+
             `Booking #${id} cancelled successfully.`,
+
             "success"
+
         );
 
     } catch (error) {
@@ -712,25 +1006,33 @@ confirmCancelButton.addEventListener("click", async function () {
         confirmCancelButton.disabled = false;
 
         confirmCancelButton.innerHTML = originalHTML;
+
     }
 
 });
+
 
 // =====================================================
 // CLOSE MODAL WITHOUT DELETING
 // =====================================================
 
 deleteModalElement.addEventListener(
+
     "hidden.bs.modal",
+
     function () {
 
         pendingBookingId = null;
 
         confirmCancelButton.disabled = false;
 
-        confirmCancelButton.innerHTML = "Yes, Cancel Booking";
+        confirmCancelButton.innerHTML =
+            "Yes, Cancel Booking";
+
     }
+
 );
+
 
 // =====================================================
 // BOOKING REPORTS
@@ -768,17 +1070,26 @@ function updateReportInput() {
                 type === "movie"
                     ? "Enter movie name"
                     : "Enter customer name";
+
         }
+
     }
+
 }
 
-reportType.addEventListener("change", updateReportInput);
+
+reportType.addEventListener(
+    "change",
+    updateReportInput
+);
+
 
 // =====================================================
 // RUN SELECTED REPORT
 // =====================================================
 
 document.getElementById("filterBtn")
+
     .addEventListener("click", async function () {
 
         hideMessage();
@@ -830,7 +1141,10 @@ document.getElementById("filterBtn")
 
         } else {
 
-            showMessage("Invalid report type.", "danger");
+            showMessage(
+                "Invalid report type.",
+                "danger"
+            );
 
             return;
         }
@@ -838,24 +1152,32 @@ document.getElementById("filterBtn")
         try {
 
             const data = await apiRequest(
+
                 `${API_BASE}${endpoint}?${params.toString()}`
+
             );
 
-            const reportBookings = normalizeBookings(data);
+            const reportBookings =
+                normalizeBookings(data);
 
             renderBookings(reportBookings);
 
             showMessage(
+
                 `Report completed. ${reportBookings.length} booking(s) found.`,
+
                 "success"
+
             );
 
         } catch (error) {
 
             showMessage(error.message, "danger");
+
         }
 
     });
+
 
 // =====================================================
 // RESET REPORT FILTERS
@@ -868,9 +1190,12 @@ function resetReportControls() {
     reportValue.value = "";
 
     updateReportInput();
+
 }
 
+
 document.getElementById("resetBtn")
+
     .addEventListener("click", function () {
 
         resetReportControls();
@@ -878,24 +1203,32 @@ document.getElementById("resetBtn")
         renderBookings(allBookings);
 
         hideMessage();
+
     });
+
 
 // =====================================================
 // ADD NEW BOOKING BUTTON
 // =====================================================
 
 document.getElementById("newBookingBtn")
+
     .addEventListener("click", function () {
 
         clearForm();
 
         document.getElementById("formSection").scrollIntoView({
+
             behavior: "smooth",
+
             block: "start"
+
         });
 
         customerNameInput.focus();
+
     });
+
 
 // =====================================================
 // APPLICATION INITIALIZATION
@@ -906,7 +1239,9 @@ function initializeApplication() {
     updateReportInput();
 
     loadBookings();
+
 }
+
 
 if (document.readyState === "loading") {
 
@@ -918,4 +1253,5 @@ if (document.readyState === "loading") {
 } else {
 
     initializeApplication();
+
 }
