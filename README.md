@@ -131,3 +131,24 @@ http://localhost:8080
 
 Deployed Website:
 https://theatre-ticket-booking-management-production.up.railway.app/
+
+##Home page
+<img width="1900" height="903" alt="home page" src="https://github.com/user-attachments/assets/031d76de-281f-4962-a565-5228c05ec191" />
+##Booking records
+<img width="1755" height="482" alt="Booking records" src="https://github.com/user-attachments/assets/a0fa7cd4-7224-48d3-936d-b1d98eae0ee8" />
+##Booking reports
+<img width="1712" height="660" alt="Booking reports" src="https://github.com/user-attachments/assets/f67d7651-c20c-4c0d-95a1-a016017b38f2" />
+##Cancel booking
+<img width="1880" height="897" alt="cancel booking" src="https://github.com/user-attachments/assets/0426f6a8-c70f-4f68-8e01-188b6cd42055" />
+## Author
+
+**Name:** Akshay Sanganagouda Patil
+
+**USN:** 4al24cs021
+
+**Department:** Computer Science and Engineering
+
+**College:** Alva's Institute of Engineering and Technology, Moodbidri.
+
+
+
