@@ -132,6 +132,14 @@ http://localhost:8080
 Deployed Website:
 https://theatre-ticket-booking-management-production.up.railway.app/
 
+Home page
+<img width="1882" height="887" alt="Home page" src="https://github.com/user-attachments/assets/c8d42d58-48b2-4026-8b44-982997df031a" />
+Booking records
+<img width="1816" height="690" alt="Booking records" src="https://github.com/user-attachments/assets/c20381d6-d846-4a16-8c62-408964d095e7" />
+Booking reports
+<img width="1712" height="741" alt="Booking reports" src="https://github.com/user-attachments/assets/8ec3d130-f5ea-46c9-8a1f-b133289d5192" />
+Cancel booking
+<img width="1872" height="887" alt="Cancel booking" src="https://github.com/user-attachments/assets/7e4f911c-01a9-4426-94ad-83ee4a9a7550" />
 
 ## Author
 
