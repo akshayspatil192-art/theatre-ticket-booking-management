@@ -52,6 +52,60 @@ The system manages the following information:
 - Price Per Seat
 - Total Amount
 
+
+## Project Structure
+
+```text
+theatre-ticket-booking/
+│
+├── src/
+│   └── main/
+│       ├── java/
+│       │   └── com/
+│       │       └── theatre/
+│       │           ├── controller/
+│       │           │   └── TheatreController.java
+│       │           │
+│       │           ├── dto/
+│       │           │   └── TheatreBookingDTO.java
+│       │           │
+│       │           ├── entity/
+│       │           │   └── TheatreBooking.java
+│       │           │
+│       │           ├── exception/
+│       │           ├── repository/
+│       │           ├── service/
+│       │           │
+│       │           └── TheatreApplication.java
+│       │
+│       └── resources/
+│           ├── static/
+│           │   ├── css/
+│           │   │   └── style.css
+│           │   │
+│           │   ├── js/
+│           │   │   └── app.js
+│           │   │
+│           │   └── index.html
+│           │
+│           └── application.properties
+│
+├── pom.xml
+└── README.md
+```
+
+### Package Description
+
+- **controller:** Handles HTTP requests and API endpoints.
+- **dto:** Transfers booking data between application layers.
+- **entity:** Represents theatre booking data in the database.
+- **exception:** Handles application exceptions.
+- **repository:** Performs database operations.
+- **service:** Contains the business logic.
+- **static:** Contains frontend HTML, CSS and JavaScript files.
+- **application.properties:** Contains application and database configuration.
+- **pom.xml:** Manages Maven dependencies and project build configuration.  
+
 ## Validation Rules
 
 - Customer name is required.
